@@ -284,4 +284,3 @@ This project is not connected with or approved by any of the organisations named
 [LinkedIn](https://www.linkedin.com/in/muhammad-ibrar-04mh04/) ·
 [Google Scholar](https://scholar.google.com/citations?user=0T4rB38AAAAJ&hl=en)
 
-Built with help from Claude (AI). I reviewed, tested and extended the code.
