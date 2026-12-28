@@ -1,0 +1,55 @@
+# Settings of ciphertell. Copy this file, change it, and pass it with --config.
+
+score:
+  # The alarm line. A higher number means fewer false alarms and a later alarm.
+  # 10000 means: about one false alarm in 10,000 or more ordinary file changes.
+  false_alarm_every: 10000
+  # During an attack, about this share of all file changes comes from the attacker. A lower
+  # number finds attacks that hide between more normal work, but needs one more damaged file.
+  attack_share: 0.05
+  # No single file may count as stronger proof than this. 200 means that at most
+  # about 1 in 200 healthy files is expected to look damaged.
+  max_ratio: 200
+  # A warning is sent at this percentage of the way to the alarm line.
+  warning_percent: 40
+
+evidence:
+  # How many times likelier each sign is during an attack than during normal work.
+  # These numbers are judgement. They are not learned from data.
+  new_extension_ratio: 20
+  new_extension_files: 3
+  ransom_note_ratio: 60
+  lost_format_ratio: 60
+  # An original and its unreadable copy belong together if they are this close in time.
+  pair_seconds: 300
+
+ransom_note:
+  max_kilobytes: 64
+  # A note needs words from at least this many groups.
+  min_groups: 2
+  groups:
+    locked: [files have been encrypted, files are encrypted, data has been encrypted, files are locked]
+    key: [decrypt, decryption key, private key, recovery key]
+    payment: [bitcoin, btc, monero, ransom, payment]
+    contact: [.onion, tor browser, contact us within]
+    threat: [do not rename, will be published, will be deleted, stolen]
+
+watch:
+  # A file is checked after it has been quiet for this long.
+  settle_seconds: 0.5
+  # A file that never gets quiet is checked after this long anyway.
+  max_wait_seconds: 3
+  ignore: ["~$*", ".~lock.*", "Thumbs.db", ".DS_Store", "desktop.ini"]
+
+alerts:
+  # Address of a webhook that accepts JSON. The variable CIPHERTELL_WEBHOOK_URL wins over it.
+  webhook_url: ""
+  # After the alarm, a new message is sent each time the number of damaged files grows this much.
+  repeat_factor: 10
+
+recovery:
+  # The first match wins. Files without a match get "normal".
+  priority:
+    - {match: "*finance*", level: high}
+    - {match: "*contract*", level: high}
+    - {match: "*.tmp", level: low}
