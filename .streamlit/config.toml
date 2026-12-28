@@ -1,0 +1,19 @@
+[server]
+# File names are private, so only this computer can open the dashboard.
+address = "localhost"
+maxUploadSize = 50
+# Start at once: do not ask for an email address on the first run.
+showEmailPrompt = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+# Set for both modes, so that the page can follow the light or dark setting of the browser.
+[theme.light]
+primaryColor = "#257de0"
+
+[theme.dark]
+primaryColor = "#3589ee"
