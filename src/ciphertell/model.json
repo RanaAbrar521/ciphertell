@@ -1,0 +1,15 @@
+{
+  "intercept": -2.0542,
+  "weights": {
+    "broken": 5.2184,
+    "valid": -3.3873,
+    "header_missing": 2.1786,
+    "random_share": 2.5873,
+    "random_start": 1.397,
+    "mixed": -2.1893,
+    "entropy": -0.1699,
+    "damaged_text": 4.605,
+    "hidden_random": 4.4673,
+    "no_order": 9.3131
+  }
+}
