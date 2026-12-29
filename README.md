@@ -1,7 +1,7 @@
 # ciphertell
 
-Notices when ransomware starts to damage the files in a folder, even when it hides from the usual
-entropy check, and lists exactly what to restore.
+Monitors file-format changes for signs of ransomware-related damage and builds a recovery list
+from the recorded inventory. The evaluation below documents detected cases, missed cases, and limits.
 
 [![CI](https://github.com/RanaAbrar521/ciphertell/actions/workflows/ci.yml/badge.svg)](https://github.com/RanaAbrar521/ciphertell/actions/workflows/ci.yml)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)](pyproject.toml)
@@ -18,20 +18,21 @@ changes in a short time. Both are easy to avoid. An attacker can write the encry
 text, encrypt only a small part of each file, or work slowly. At the same time, the entropy check
 gives false alarms, because photos, PDF and Office files look random when they are healthy.
 
-But there is one thing that ransomware cannot hide: **the files stop working.** So `ciphertell`
-remembers each file while it is healthy, and checks after every change whether it still works as its
-own format.
+Loss of a file's expected structure is another useful signal. `ciphertell` remembers each file while
+it is healthy and checks whether subsequent content still satisfies the implemented format checks.
+Passing those checks does not guarantee that every part of a file is intact or usable.
 
 It is for a small IT team with a shared folder or a file server, and without an endpoint security
 platform.
 
 ## Features
 
-- **Checks if a file still works.** It tests the inner rules of ZIP and Office files, PDF, JPEG, PNG,
+- **Checks file-format structure.** It tests the inner rules of ZIP and Office files, PDF, JPEG, PNG,
   GIF, MP4, AVI, WAV, MP3, old Office files, compressed files and text.
 - **Looks behind text disguises,** such as Base64, Base32, hex and ASCII85, and notices text whose
   letters were only shuffled.
-- **Finds slow attacks.** The evidence adds up, no matter how much time passes between two files.
+- **Accumulates evidence across changes.** Low-rate damage can trigger an alert; the outcome also
+  depends on intervening activity and the configured thresholds.
 - **Explains itself.** Every alarm says which file, which rule was broken and how many points it
   gave. The model is a list of ten weights in a JSON file.
 - **Says what to restore:** each damaged file, its old name, the time to restore from, and a check of
@@ -40,7 +41,9 @@ platform.
   a webhook.
 - **A safe attack lab** with nine kinds of damage. It uses random bytes on its own dummy files, and
   contains no encryption.
-- **Only watches.** It never stops programs and never changes or deletes your files.
+- **Monitors existing documents.** Detection does not stop programs or repair documents. Optional
+  decoy commands create or remove tool-managed decoy files; inventory, logs, and reports are written
+  separately.
 
 ![A half-damaged text file, with the damaged blocks and the reasons of the model](docs/images/file-check.png)
 
@@ -239,6 +242,9 @@ Run the tests:
 
 ## Related research
 
+For development checks and private security reports, see [CONTRIBUTING.md](CONTRIBUTING.md) and
+[SECURITY.md](SECURITY.md).
+
 The author is co-author of the first three papers and first author of the fourth. No text and no
 result of them is used here, and no accuracy number of them belongs to this tool.
 
@@ -283,4 +289,5 @@ This project is not connected with or approved by any of the organisations named
 [GitHub](https://github.com/RanaAbrar521) ·
 [LinkedIn](https://www.linkedin.com/in/muhammad-ibrar-04mh04/) ·
 [Google Scholar](https://scholar.google.com/citations?user=0T4rB38AAAAJ&hl=en)
+
 
